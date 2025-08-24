@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://MACCABI-ESB/macZakEligibilityManagement.ws.providers.rr:EligibilityManagement" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" name="EligibilityManagement" targetNamespace="http://MACCABI-ESB/macZakEligibilityManagement.ws.providers.rr:EligibilityManagement" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://MACCABI-ESB/macZakEligibilityManagement.ws.providers.rr:EligibilityManagement">
+      <xsd:element name="eligibilityAndMemberData" type="tns:eligibilityAndMemberData" />
+      <xsd:element name="eligibilityAndMemberDataResponse" type="tns:eligibilityAndMemberDataResponse" />
+      <xsd:complexType name="eligibilityAndMemberData">
+        <xsd:sequence>
+          <xsd:element name="EligibilityAndMemberDataInput" nillable="true" type="tns:EligibilityAndMemberDataInput" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EligibilityAndMemberDataInput">
+        <xsd:sequence>
+          <xsd:element name="EmployeeNumber" nillable="true" type="xsd:decimal" />
+          <xsd:element name="PositionID" nillable="true" type="xsd:decimal" />
+          <xsd:element name="OrgUnitID" nillable="true" type="xsd:decimal" />
+          <xsd:element name="MemberID" nillable="true" type="tns:MemberID" />
+          <xsd:element name="MemberIDCode" nillable="true" type="tns:MemberIDCode" />
+          <xsd:element name="IdentificationType" nillable="true" type="xsd:byte" />
+          <xsd:element name="MembershipCardExpireDate" nillable="true" type="tns:MembershipCardExpireDate" />
+          <xsd:element name="ShiftTypeCode" nillable="true" type="xsd:byte" />
+          <xsd:element name="SourceSystemCode" nillable="true" type="xsd:byte" />
+          <xsd:element name="OpenMedicalRecordNumber" nillable="true" type="xsd:long" />
+          <xsd:element name="EligibilityOccupationCode" nillable="true" type="xsd:decimal" />
+          <xsd:element name="ChannelCode" nillable="true" type="xsd:byte" />
+          <xsd:element name="OrderID" nillable="true" type="xsd:integer" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="MemberID">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="20" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="MemberIDCode">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="1" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="MembershipCardExpireDate">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="4" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="eligibilityAndMemberDataResponse">
+        <xsd:sequence>
+          <xsd:element name="EligibilityAndMemberDataOutput" nillable="true" type="tns:EligibilityAndMemberDataOutput" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EligibilityAndMemberDataOutput">
+        <xsd:sequence>
+          <xsd:element name="EligibilityMessages" nillable="true" type="tns:EligibilityMessages" />
+          <xsd:element minOccurs="0" name="Eligibility" nillable="true" type="tns:Eligibility" />
+          <xsd:element minOccurs="0" name="Deductible" nillable="true" type="tns:Deductible" />
+          <xsd:element minOccurs="0" name="Member" nillable="true" type="tns:Member" />
+          <xsd:element minOccurs="0" name="MemberInsurances" nillable="true" type="tns:MemberInsurances" />
+          <xsd:element minOccurs="0" name="ResultMessages" nillable="true" type="tns:ResultMessages" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="EligibilityMessages">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="Message" nillable="true" type="tns:Exceptions" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Exceptions">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="EligibilityResultCode" nillable="true" type="xsd:int" />
+          <xsd:element minOccurs="0" name="ServiceProviderMessage" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Eligibility">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="IsEligible" nillable="true" type="xsd:boolean" />
+          <xsd:element minOccurs="0" name="EligibilityReferenceCode" nillable="true" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Deductible">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="Amount" nillable="true" type="xsd:decimal" />
+          <xsd:element minOccurs="0" name="DeductibleReferenceCode" nillable="true" type="xsd:integer" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Member">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="LastName" nillable="true" type="tns:LastName" />
+          <xsd:element minOccurs="0" name="FirstName" nillable="true" type="tns:FirstName" />
+          <xsd:element minOccurs="0" name="Gender" nillable="true" type="tns:Gender" />
+          <xsd:element minOccurs="0" name="BirthDate" nillable="true" type="xsd:date" />
+          <xsd:element minOccurs="0" name="MaritalStatus" nillable="true" type="tns:MaritalStatus" />
+          <xsd:element minOccurs="0" name="MemberAddress" nillable="true" type="tns:Address" />
+          <xsd:element minOccurs="0" name="HomePhone" nillable="true" type="tns:HomePhone" />
+          <xsd:element minOccurs="0" name="CellPhone" nillable="true" type="tns:CellPhone" />
+          <xsd:element minOccurs="0" name="PaymentType" nillable="true" type="xsd:byte" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="LastName">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="15" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="FirstName">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="15" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="Gender">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="15" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="MaritalStatus">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="15" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="Address">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="Street" nillable="true" type="tns:Street" />
+          <xsd:element minOccurs="0" name="HouseNumber" nillable="true" type="tns:HouseNumber" />
+          <xsd:element minOccurs="0" name="Apartment" nillable="true" type="tns:Apartment" />
+          <xsd:element minOccurs="0" name="City" nillable="true" type="tns:City" />
+          <xsd:element minOccurs="0" name="ZipCode" nillable="true" type="tns:ZipCode" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="Street">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="40" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="HouseNumber">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="10" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="Apartment">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="3" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="City">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="50" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="ZipCode">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="7" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="HomePhone">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="20" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="CellPhone">
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="0" />
+          <xsd:maxLength value="20" />
+          <xsd:whiteSpace value="preserve" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="MemberInsurances">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="MemberInsurance" nillable="true" type="tns:MemberInsurance" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="MemberInsurance">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="IsInsuranceExist" nillable="true" type="xsd:byte" />
+          <xsd:element minOccurs="0" name="StartDate" nillable="true" type="xsd:date" />
+          <xsd:element minOccurs="0" name="EndDate" nillable="true" type="xsd:date" />
+          <xsd:element minOccurs="0" name="Code" nillable="true" type="xsd:byte" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ResultMessages">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="HasResultMessages" nillable="true" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="ResultMessage" nillable="true" type="tns:ResultMessage" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ResultMessage">
+        <xsd:sequence>
+          <xsd:element name="Message" nillable="true" type="xsd:string" />
+          <xsd:element name="Description" nillable="true" type="xsd:string" />
+          <xsd:element name="Code" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="EligibilityManagement_PortType_eligibilityAndMemberData">
+    <wsdl:part name="parameters" element="tns:eligibilityAndMemberData" />
+  </wsdl:message>
+  <wsdl:message name="EligibilityManagement_PortType_eligibilityAndMemberDataResponse">
+    <wsdl:part name="parameters" element="tns:eligibilityAndMemberDataResponse" />
+  </wsdl:message>
+  <wsdl:portType name="EligibilityManagement_PortType">
+    <wsdl:operation name="eligibilityAndMemberData">
+      <wsdl:input message="tns:EligibilityManagement_PortType_eligibilityAndMemberData" />
+      <wsdl:output message="tns:EligibilityManagement_PortType_eligibilityAndMemberDataResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="macZakEligibilityManagement_ws_providers_rr_EligibilityManagement_Binder" type="tns:EligibilityManagement_PortType">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="eligibilityAndMemberData">
+      <soap12:operation soapAction="macZakEligibilityManagement_ws_providers_rr_EligibilityManagement_Binder_eligibilityAndMemberData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" parts="parameters" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" parts="parameters" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="macZakEligibilityManagement.ws.providers.rr.EligibilityManagement">
+    <wsdl:port name="macZakEligibilityManagement_ws_providers_rr_EligibilityManagement_Port" binding="tns:macZakEligibilityManagement_ws_providers_rr_EligibilityManagement_Binder">
+      <soap12:address location="https://x.mac.org.il/Institutes/Eligibility" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
